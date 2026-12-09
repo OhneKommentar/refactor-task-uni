@@ -1,0 +1,49 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Could not resolve all files for configuration ':testCompileClasspath'.
+   > Could not resolve org.springframework.boot:spring-boot-starter-test:3.3.2.
+     Required by:
+         root project :
+      > Could not resolve org.springframework.boot:spring-boot-starter-test:3.3.2.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/3.3.2/spring-boot-starter-test-3.3.2.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/3.3.2/spring-boot-starter-test-3.3.2.pom'.
+               > repo.maven.apache.org
+   > Could not resolve org.springframework.security:spring-security-test:6.3.1.
+     Required by:
+         root project :
+      > Could not resolve org.springframework.security:spring-security-test:6.3.1.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-test/6.3.1/spring-security-test-6.3.1.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-test/6.3.1/spring-security-test-6.3.1.pom'.
+               > repo.maven.apache.org
+   > Could not resolve org.assertj:assertj-core:3.26.3.
+     Required by:
+         root project :
+      > Could not resolve org.assertj:assertj-core:3.26.3.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/assertj/assertj-core/3.26.3/assertj-core-3.26.3.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/assertj/assertj-core/3.26.3/assertj-core-3.26.3.pom'.
+               > repo.maven.apache.org
+   > Could not resolve org.mockito:mockito-core:5.14.2.
+     Required by:
+3 actionable tasks: 1 executed, 2 up-to-date
+         root project :
+      > Could not resolve org.mockito:mockito-core:5.14.2.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.pom'.
+               > repo.maven.apache.org
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 23s

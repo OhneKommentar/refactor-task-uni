@@ -1,0 +1,196 @@
+{
+  "utc_start": "2026-12-09T18:09:34.834774+00:00",
+  "requests": [
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.347109s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.297914s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.022294s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.022606s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.836153s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.009509s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.009896s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.014654s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.010301s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.010489s\n"
+    }
+  ],
+  "distribution": {
+    "backend1": 2,
+    "backend2": 4,
+    "backend3": 4
+  },
+  "logs": {
+    "backend1": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:34.834774+00:00",
+        "backend1"
+      ],
+      "exit_code": 0,
+      "output": "2026-12-09T18:09:36.143Z  INFO 1 --- [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-12-09T18:09:36.145Z  INFO 1 --- [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-12-09T18:09:36.186Z  INFO 1 --- [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 39 ms\n2026-12-09T18:09:36.360Z  INFO 1 --- [nio-8080-exec-2] c.i.i.config.InstanceLoggingFilter       : [backend1] handling GET /api/health\n2026-12-09T18:09:36.687Z  INFO 1 --- [nio-8080-exec-3] c.i.i.config.InstanceLoggingFilter       : [backend1] handling GET /api/health\n"
+    },
+    "backend2": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:34.834774+00:00",
+        "backend2"
+      ],
+      "exit_code": 0,
+      "output": "2026-12-09T18:09:35.064Z  INFO 1 --- [nio-8080-exec-3] c.i.i.config.InstanceLoggingFilter       : [backend2] handling GET /api/health\n2026-12-09T18:09:35.599Z  INFO 1 --- [nio-8080-exec-4] c.i.i.config.InstanceLoggingFilter       : [backend2] handling GET /api/health\n2026-12-09T18:09:36.571Z  INFO 1 --- [nio-8080-exec-5] c.i.i.config.InstanceLoggingFilter       : [backend2] handling GET /api/health\n2026-12-09T18:09:36.637Z  INFO 1 --- [nio-8080-exec-6] c.i.i.config.InstanceLoggingFilter       : [backend2] handling GET /api/health\n"
+    },
+    "backend3": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:34.834774+00:00",
+        "backend3"
+      ],
+      "exit_code": 0,
+      "output": "2026-12-09T18:09:35.431Z  INFO 1 --- [nio-8080-exec-2] c.i.i.config.InstanceLoggingFilter       : [backend3] handling GET /api/health\n2026-12-09T18:09:35.647Z  INFO 1 --- [nio-8080-exec-3] c.i.i.config.InstanceLoggingFilter       : [backend3] handling GET /api/health\n2026-12-09T18:09:36.609Z  INFO 1 --- [nio-8080-exec-4] c.i.i.config.InstanceLoggingFilter       : [backend3] handling GET /api/health\n2026-12-09T18:09:36.665Z  INFO 1 --- [nio-8080-exec-5] c.i.i.config.InstanceLoggingFilter       : [backend3] handling GET /api/health\n"
+    },
+    "instakill-lb": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:34.834774+00:00",
+        "instakill-lb"
+      ],
+      "exit_code": 0,
+      "output": "192.168.65.1 - - [09/Dec/2026:18:09:35 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:35 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:35 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:35 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:36 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:36 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:36 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:36 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:36 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:36 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n"
+    }
+  }
+}

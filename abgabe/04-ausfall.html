@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Ausfalltest: Einschränkung nachgewiesen</title><style>body{font:20px system-ui;margin:45px;color:#17233b;background:#f4f7fb}h1{font-size:30px}pre{background:white;border:1px solid #ccd5e2;padding:20px;font:15px monospace;white-space:pre-wrap;overflow-wrap:anywhere}p{line-height:1.6}.warn{color:#9e3b00}</style><h1>Ausfalltest: Einschränkung nachgewiesen</h1><p>Instakill · Docker · Erfasst: 2026-12-09T18:09:34.397912+00:00</p><p class="warn">backend1 gestoppt: 4 von 6 Anfragen erfolgreich, 2 Timeouts nach 20 Sekunden. Kein vollständig erfolgreicher Failover-Nachweis.</p><pre>1: {&quot;status&quot;:&quot;UP&quot;}
+HTTP 200; Dauer 0.009767s
+2: {&quot;status&quot;:&quot;UP&quot;}
+HTTP 200; Dauer 0.011590s
+3: curl: (28) Operation timed out after 20004 milliseconds with 0 bytes received
+
+HTTP 000; Dauer 20.004493s
+4: {&quot;status&quot;:&quot;UP&quot;}
+HTTP 200; Dauer 0.019654s
+5: {&quot;status&quot;:&quot;UP&quot;}
+HTTP 200; Dauer 0.015483s
+6: curl: (28) Operation timed out after 20004 milliseconds with 0 bytes received
+
+HTTP 000; Dauer 20.004804s</pre><p>backend1 anschließend wieder gestartet und direkt geprüft:</p><pre>{&quot;status&quot;:&quot;UP&quot;}</pre><p>Nginx-Konfiguration unverändert. Ein kürzerer proxy_connect_timeout wäre eine mögliche Verbesserung.</p>

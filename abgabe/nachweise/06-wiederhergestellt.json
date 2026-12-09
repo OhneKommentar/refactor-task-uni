@@ -1,0 +1,42 @@
+{
+  "backend1_health": {
+    "command": [
+      "docker",
+      "exec",
+      "instakill-lb",
+      "curl",
+      "-fsS",
+      "--max-time",
+      "2",
+      "http://backend1:8080/api/health"
+    ],
+    "exit_code": 0,
+    "output": "{\"status\":\"UP\"}"
+  },
+  "proxy_health": {
+    "command": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--max-time",
+      "20",
+      "--write-out",
+      "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+      "http://localhost:8000/api/health"
+    ],
+    "exit_code": 0,
+    "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.036647s\n"
+  },
+  "containers": {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "nginx-compose.yml",
+      "ps",
+      "-a"
+    ],
+    "exit_code": 0,
+    "output": "NAME           IMAGE                            COMMAND                  SERVICE    CREATED             STATUS             PORTS\nbackend1       instakill-backend                \"java -jar app.jar\"      backend1   About an hour ago   Up 7 seconds       8080/tcp\nbackend2       instakill-backend                \"java -jar app.jar\"      backend2   About an hour ago   Up About an hour   8080/tcp\nbackend3       instakill-backend                \"java -jar app.jar\"      backend3   About an hour ago   Up About an hour   8080/tcp\ninstakill-db   docker.io/library/postgres:16    \"docker-entrypoint.s…\"   db         About an hour ago   Up About an hour   5432/tcp\ninstakill-lb   docker.io/library/nginx:latest   \"/docker-entrypoint.…\"   nginx      About an hour ago   Up About an hour   0.0.0.0:8000->80/tcp, [::]:8000->80/tcp\n"
+  }
+}

@@ -1,0 +1,74 @@
+services:
+  db:
+    image: docker.io/library/postgres:16
+    container_name: instakill-db
+    hostname: instakill-db
+    environment:
+      POSTGRES_DB: instakill
+      POSTGRES_USER: insta
+      POSTGRES_PASSWORD: insta
+    networks:
+      - instakill-net
+
+  backend1:
+    image: instakill-backend
+    container_name: backend1
+    hostname: backend1
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://instakill-db:5432/instakill
+      SPRING_DATASOURCE_USERNAME: insta
+      SPRING_DATASOURCE_PASSWORD: insta
+      INSTANCE_NAME: backend1
+    depends_on:
+      - db
+    networks:
+      - instakill-net
+
+  backend2:
+    image: instakill-backend
+    container_name: backend2
+    hostname: backend2
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://instakill-db:5432/instakill
+      SPRING_DATASOURCE_USERNAME: insta
+      SPRING_DATASOURCE_PASSWORD: insta
+      INSTANCE_NAME: backend2
+    depends_on:
+      - db
+    networks:
+      - instakill-net
+
+  backend3:
+    image: instakill-backend
+    container_name: backend3
+    hostname: backend3
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://instakill-db:5432/instakill
+      SPRING_DATASOURCE_USERNAME: insta
+      SPRING_DATASOURCE_PASSWORD: insta
+      INSTANCE_NAME: backend3
+    depends_on:
+      - db
+    networks:
+      - instakill-net
+
+  nginx:
+    image: docker.io/library/nginx:latest
+    container_name: instakill-lb
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+    networks:
+      - instakill-net
+
+networks:
+  instakill-net:
+    external: true

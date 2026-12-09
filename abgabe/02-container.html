@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Container und Nginx-Konfiguration</title><style>body{font:20px system-ui;margin:45px;color:#17233b;background:#f4f7fb}h1{font-size:30px}pre{background:white;border:1px solid #ccd5e2;padding:20px;font:15px monospace;white-space:pre-wrap;overflow-wrap:anywhere}p{line-height:1.6}.warn{color:#9e3b00}</style><h1>Container und Nginx-Konfiguration</h1><p>Instakill · Docker · Erfasst: 2026-12-09T18:09:34.397912+00:00</p><p>Alle fünf Dienste laufen. Originalausgaben aus dem laufenden Docker-Stack.</p><pre>NAME           IMAGE                            COMMAND                  SERVICE    CREATED             STATUS             PORTS
+backend1       instakill-backend                &quot;java -jar app.jar&quot;      backend1   About an hour ago   Up About an hour   8080/tcp
+backend2       instakill-backend                &quot;java -jar app.jar&quot;      backend2   About an hour ago   Up About an hour   8080/tcp
+backend3       instakill-backend                &quot;java -jar app.jar&quot;      backend3   About an hour ago   Up About an hour   8080/tcp
+instakill-db   docker.io/library/postgres:16    &quot;docker-entrypoint.s…&quot;   db         About an hour ago   Up About an hour   5432/tcp
+instakill-lb   docker.io/library/nginx:latest   &quot;/docker-entrypoint.…&quot;   nginx      About an hour ago   Up About an hour   0.0.0.0:8000-&gt;80/tcp, [::]:8000-&gt;80/tcp
+</pre><pre>nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+</pre><p>Docker verwendet; Podman ist nicht installiert. Dies ist kein Podman-Nachweis.</p>

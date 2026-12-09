@@ -1,0 +1,9 @@
+{
+  "command": [
+    "docker",
+    "start",
+    "backend1"
+  ],
+  "exit_code": 0,
+  "output": "backend1\n"
+}

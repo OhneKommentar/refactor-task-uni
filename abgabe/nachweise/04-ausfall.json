@@ -1,0 +1,140 @@
+{
+  "utc_start": "2026-12-09T18:09:37.353830+00:00",
+  "requests": [
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.009767s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.011590s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 28,
+      "output": "curl: (28) Operation timed out after 20004 milliseconds with 0 bytes received\n\nHTTP 000; Dauer 20.004493s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.019654s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\":\"UP\"}\nHTTP 200; Dauer 0.015483s\n"
+    },
+    {
+      "command": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "20",
+        "--write-out",
+        "\nHTTP %{http_code}; Dauer %{time_total}s\n",
+        "http://localhost:8000/api/health"
+      ],
+      "exit_code": 28,
+      "output": "curl: (28) Operation timed out after 20004 milliseconds with 0 bytes received\n\nHTTP 000; Dauer 20.004804s\n"
+    }
+  ],
+  "distribution": {
+    "backend1": 0,
+    "backend2": 2,
+    "backend3": 2
+  },
+  "logs": {
+    "backend1": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:37.353830+00:00",
+        "backend1"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    "backend2": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:37.353830+00:00",
+        "backend2"
+      ],
+      "exit_code": 0,
+      "output": "2026-12-09T18:09:37.372Z  INFO 1 --- [nio-8080-exec-7] c.i.i.config.InstanceLoggingFilter       : [backend2] handling GET /api/health\n2026-12-09T18:09:57.475Z  INFO 1 --- [nio-8080-exec-8] c.i.i.config.InstanceLoggingFilter       : [backend2] handling GET /api/health\n"
+    },
+    "backend3": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:37.353830+00:00",
+        "backend3"
+      ],
+      "exit_code": 0,
+      "output": "2026-12-09T18:09:37.396Z  INFO 1 --- [nio-8080-exec-6] c.i.i.config.InstanceLoggingFilter       : [backend3] handling GET /api/health\n2026-12-09T18:09:57.543Z  INFO 1 --- [nio-8080-exec-7] c.i.i.config.InstanceLoggingFilter       : [backend3] handling GET /api/health\n"
+    },
+    "instakill-lb": {
+      "command": [
+        "docker",
+        "logs",
+        "--since",
+        "2026-12-09T18:09:37.353830+00:00",
+        "instakill-lb"
+      ],
+      "exit_code": 0,
+      "output": "192.168.65.1 - - [09/Dec/2026:18:09:37 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:37 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:57 +0000] \"GET /api/health HTTP/1.1\" 499 0 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:57 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:09:57 +0000] \"GET /api/health HTTP/1.1\" 200 25 \"-\" \"curl/8.7.1\"\n192.168.65.1 - - [09/Dec/2026:18:10:17 +0000] \"GET /api/health HTTP/1.1\" 499 0 \"-\" \"curl/8.7.1\"\n"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+INSTAKILL – ABGABENACHWEISE
+
+Erfasst: 2026-12-09T18:09:34.397912+00:00
+
+Ergebnis:
+- Compose-Konfiguration gültig, nginx -T erfolgreich.
+- Fünf Dienste laufen mit Docker. Podman ist nicht installiert.
+- Health: HTTP 200, {"status":"UP"}.
+- 10 Anfragen: Verteilung backend1/backend2/backend3 = 2/4/4.
+- Ausfalltest: backend1 gestoppt, 4/6 erfolgreich, 2 Timeouts nach 20 s.
+- backend1 anschließend wieder gestartet und Health geprüft.
+- Automatisierte Tests versucht (Gradle 8.10.2/Java 23 im Build-Image);
+  vor Testausführung an Maven-DNS-Auflösung gescheitert. Keine bestandenen Tests behauptet.
+
+Dateien:
+- screenshots/01-health-browser.png: direkter Browser-Screenshot des laufenden Endpunkts.
+- screenshots/02-container.png, 03-verteilung.png, 04-ausfall.png:
+  Browser-Screenshots der HTML-Berichte aus tatsächlichen Befehlsausgaben.
+- nachweise/: originale Befehle, Exitcodes, Antworten, Zeitmessungen und Logs.
+- nachweise-erstellen.py: reproduzierbare Erfassung; stoppt backend1 kurz!
+
+Start (Projektwurzel):
+  docker build -t instakill-backend backend
+  docker network create instakill-net  # nur wenn noch nicht vorhanden
+  docker compose -f nginx-compose.yml up -d
+
+Für geforderte Podman-Abgabe noch separat auszuführen:
+  podman build -t instakill-backend backend
+  podman network create instakill-net
+  podman-compose -f nginx-compose.yml up -d
+  podman ps -a
+Docker und Podman nicht gleichzeitig auf Port 8000 starten.
+
+Die Originalaufgabe fehlt (Arbeitsbericht zweimal übermittelt). Daher sind
+Vollständigkeit der Zusatzaufgaben und Zulässigkeit von Docker ungeprüft.
+Die Nginx-Konfiguration wurde nicht verändert. backend/media bleibt unberührt.

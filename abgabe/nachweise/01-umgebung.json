@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-09T18:09:34.397912+00:00",
+  "engine": {
+    "command": [
+      "docker",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "Docker version 29.8.0, build 88096ef\n"
+  },
+  "containers": {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "nginx-compose.yml",
+      "ps",
+      "-a"
+    ],
+    "exit_code": 0,
+    "output": "NAME           IMAGE                            COMMAND                  SERVICE    CREATED             STATUS             PORTS\nbackend1       instakill-backend                \"java -jar app.jar\"      backend1   About an hour ago   Up About an hour   8080/tcp\nbackend2       instakill-backend                \"java -jar app.jar\"      backend2   About an hour ago   Up About an hour   8080/tcp\nbackend3       instakill-backend                \"java -jar app.jar\"      backend3   About an hour ago   Up About an hour   8080/tcp\ninstakill-db   docker.io/library/postgres:16    \"docker-entrypoint.s…\"   db         About an hour ago   Up About an hour   5432/tcp\ninstakill-lb   docker.io/library/nginx:latest   \"/docker-entrypoint.…\"   nginx      About an hour ago   Up About an hour   0.0.0.0:8000->80/tcp, [::]:8000->80/tcp\n"
+  },
+  "config": {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "nginx-compose.yml",
+      "config",
+      "--quiet"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  "nginx": {
+    "command": [
+      "docker",
+      "exec",
+      "instakill-lb",
+      "nginx",
+      "-T"
+    ],
+    "exit_code": 0,
+    "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n# configuration file /etc/nginx/nginx.conf:\nworker_processes auto;\nevents { worker_connections 1024; }\nhttp {\n    upstream instakill_backend {\n        server backend1:8080;\n        server backend2:8080;\n        server backend3:8080;\n    }\n    server {\n        listen 80;\n        location / {\n            proxy_pass http://instakill_backend;\n            proxy_set_header Host $host;\n            proxy_set_header X-Real-IP $remote_addr;\n        }\n    }\n}\n\n"
+  }
+}
